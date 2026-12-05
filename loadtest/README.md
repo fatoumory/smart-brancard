@@ -93,6 +93,20 @@ Les deux donnent la même occupation des agents, ce qui valide la simulation. Le
 [analyse_file_attente_resultats.md](analyse_file_attente_resultats.md) (tableaux pour le rapport) et, en
 détail, dans `resultats/analyse_file_attente.csv`.
 
+### Détour par le dépôt de matériel
+
+Quand une mission demande un fauteuil ou de l'oxygène, l'agent passe d'abord au dépôt. Ce détour n'est compté
+ni par l'application ni par la simulation de base. [simulation_detour.py](simulation_detour.py) reprend la
+simulation (sans modifier son fichier) avec ce détour pour une part des missions :
+
+```bash
+python simulation_detour.py              # une mission sur quatre (environ 1 min)
+python simulation_detour.py --part 0.5   # une mission sur deux
+```
+
+Avec une mission sur quatre, il faut un agent de plus le jour (5 au lieu de 4) et au pic (6 au lieu de 5),
+mais pas la nuit (3).
+
 ### Comparer un test Locust à la simulation
 
 ```bash
